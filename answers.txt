@@ -1,0 +1,91 @@
+Задание 1
+Какой стек лучше подходит для учебной Android-разработки и почему?
+Наиболее подхлдящий учебный стек:
+1) Язык: Kotlin
+2) UI: сначала XML + ViewBinding, затем Jetpack Compose
+3) Архитектура: MVVM
+4) Асинхронность: Kotlin Coroutines + Flow
+5) DI: Hilt (базово)
+6) Сеть: Retrofit + OkHttp + Kotlinx Serialization/Moshi
+7) Хранение данных: Room + DataStore
+8) Навигация: Jetpack Navigation
+9) Тесты: JUnit, Mockito/MockK, Espresso/Compose UI test
+
+Аргументы за:
+1)Kotlin это основной и самый удобный язык для Android
+2)Jetpack даёт стабильные и официально поддерживаемые решения
+3)Такой стек хорошо масштабируется от малых задач до крупных
+4)Большое количество документации и гайдов
+
+Задание 2
+1. Создать новый проект в Android Studio с языком Kotlin на основе стандартного шаблона.
+2. Зафиксировать структуру проекта: AndroidManifest.xml, MainActivity.kt, папки с ресурсами, Gradle-файлы.
+3. Определить, какие элементы проекта относятся к Android SDK, какие — к Jetpack, а какие — к инструментам сборки.
+4. Кратко описать назначение MainActivity, manifest-файла и зависимостей проекта.
+
+1)Структура проекта (базовая):
+- app/src/main/AndroidManifest.xml
+- app/src/main/java/com/example/frameworks/MainActivity.kt
+- app/src/main/res/
+  - layout/activity_main.xml
+  - drawable/
+  - mipmap-*/
+  - values/, values-night/
+  - xml/
+- Gradle Scripts:
+  - settings.gradle.kts
+  - build.gradle.kts (уровень проекта)
+  - app/build.gradle.kts (уровень модуля)
+  - gradle.properties
+  - gradle/wrapper/*
+
+2-3)Классификация элементов:
+1) Android SDK:
+- android.app / android.os / android.view и др. платформенные API
+- Ресурсы (res), R-класс, жизненный цикл Activity на платформенном уровне
+- AndroidManifest.xml (компоненты приложения, permissions, launcher activity и т.д.)
+2) Jetpack (AndroidX):
+- androidx.appcompat.app.AppCompatActivity
+- androidx.core.view.ViewCompat, WindowInsetsCompat
+- androidx.activity.enableEdgeToEdge
+- ConstraintLayout (androidx.constraintlayout)
+- (опционально в будущих шагах: ViewModel, Room, Navigation, Compose и др.)
+
+3) Инструменты сборки:
+- Gradle и Android Gradle Plugin
+- build.gradle.kts (project + app)
+- settings.gradle.kts
+- gradle.properties
+- Gradle Wrapper (gradlew, gradlew.bat, gradle/wrapper)
+
+4)Назначение ключевых файлов:
+- MainActivity.kt:
+  Точка входа в первый экран. Здесь создаётся UI-экран, подготавливаются данные и связываются с View.
+- AndroidManifest.xml:
+  Описание приложения для системы Android: package, Activity, permissions, intent-filters, тема, launcher-компонент.
+- Зависимости в Gradle:
+  Подключают библиотеки (AndroidX/Jetpack и др.), определяют SDK-версии, правила сборки, тестовые зависимости.
+
+Задание 3
+На основе созданного проекта реализовать один экран со списком мобильных фреймворков.
+• Для каждого элемента списка вывести: название, тип подхода, основной язык, краткое назначение.
+• Допускается реализация через список строк, data class и обычные composable-элементы или стандартные Android-компоненты, в зависимости от шаблона проекта.
+• Данные о фреймворках должны храниться в коде в структурированном виде, а не быть набраны единым текстовым блоком.
+• Какой из перечисленных подходов удобнее для вас как для начинающего разработчика на Kotlin?
+
+Создано:
+- Создана структура данных MobileFramework (data class).
+- Данные о фреймворках хранятся в коде как список объектов (не одним текстовым блоком).
+- На экране выводится список, где у каждого элемента есть:
+  - название
+  - тип подхода
+  - основной язык
+  - краткое назначение
+
+Какой подход удобнее для начинающего Kotlin-разработчика?
+- Самый удобный подход: data class + список + простые View (TextView/RecyclerView).
+Плюсы:
+  - Быстрее понять модель данных и логику отображения.
+  - Меньше процессов, которые остаются "за кадром" и следовательно проще откладка
+  - Легко перейти к RecyclerView, а затем к Compose.
+
